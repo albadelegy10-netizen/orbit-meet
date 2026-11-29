@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Orbit Meet</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%236d5efc'/><circle cx='16' cy='16' r='6' fill='white'/></svg>" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<!-- HOME -->
+<section id="home" class="view">
+  <header class="topbar">
+    <div class="brand"><span class="logo"></span>Orbit Meet</div>
+    <div class="clock" id="homeClock"></div>
+  </header>
+  <main class="home-main">
+    <div class="hero">
+      <h1>Video meetings that just work.</h1>
+      <p>Start a secure meeting in one click. Share the link, and anyone can join from their browser. No downloads, no accounts.</p>
+      <div class="home-actions">
+        <button class="btn primary lg" id="newMeetingBtn">
+          <svg viewBox="0 0 24 24"><path d="M15 8v8H5V8h10m1-2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4V7a1 1 0 0 0-1-1z"/></svg>
+          New meeting
+        </button>
+        <form class="join-form" id="joinForm">
+          <input id="joinCode" placeholder="Enter a code or link" autocomplete="off" />
+          <button class="btn ghost lg" type="submit">Join</button>
+        </form>
+      </div>
+      <ul class="features">
+        <li>HD video and audio</li><li>Screen sharing</li><li>In-meeting chat</li><li>Up to 12 people</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-grid">
+        <div class="art-tile t1"><span>A</span></div><div class="art-tile t2"><span>M</span></div>
+        <div class="art-tile t3"><span>S</span></div><div class="art-tile t4"><span>K</span></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- LOBBY -->
+<section id="lobby" class="view hidden">
+  <header class="topbar">
+    <div class="brand"><span class="logo"></span>Orbit Meet</div>
+  </header>
+  <main class="lobby-main">
+    <div class="preview-wrap">
+      <video id="previewVideo" autoplay playsinline muted></video>
+      <div class="preview-off hidden" id="previewOff"><div class="avatar xl" id="previewAvatar">?</div><p>Camera is off</p></div>
+      <div class="preview-controls">
+        <button class="ctrl" id="pvMic" title="Microphone"></button>
+        <button class="ctrl" id="pvCam" title="Camera"></button>
+      </div>
+      <div class="meter"><div id="pvMeter"></div></div>
+    </div>
+    <div class="lobby-side">
+      <h2>Ready to join?</h2>
+      <p class="muted">Meeting code <b id="lobbyCode"></b></p>
+      <label class="field"><span>Your name</span><input id="nameInput" maxlength="40" placeholder="e.g. Rabaa" /></label>
+      <button class="btn primary lg block" id="joinNowBtn">Join now</button>
+      <button class="btn ghost block" id="copyLobbyLink">Copy invite link</button>
+      <p class="muted small" id="lobbyNote"></p>
+    </div>
+  </main>
+</section>
+
+<!-- MEETING -->
+<section id="meeting" class="view hidden">
+  <div class="stage">
+    <div class="meet-top">
+      <div class="meet-info"><span class="dot-live"></span><span id="meetTimer">00:00</span><span class="sep">|</span><span id="meetCode"></span></div>
+      <div class="meet-info right"><span id="peopleCount">1</span>&nbsp;in call</div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="reactions" id="reactions"></div>
+  </div>
+  <aside class="panel hidden" id="panel">
+    <div class="panel-head">
+      <div class="tabs">
+        <button class="tab active" data-tab="chat">Chat</button>
+        <button class="tab" data-tab="people">People <span id="peopleBadge" class="pill">1</span></button>
+      </div>
+      <button class="icon-btn" id="closePanel" title="Close">✕</button>
+    </div>
+    <div class="panel-body" id="tab-chat">
+      <div class="chat-list" id="chatList"><p class="muted small center">Messages are visible to everyone in the call and are not saved.</p></div>
+      <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Send a message" autocomplete="off" maxlength="1000" /><button class="btn primary" type="submit">Send</button></form>
+    </div>
+    <div class="panel-body hidden" id="tab-people">
+      <button class="btn ghost block" id="copyLink2">Copy invite link</button>
+      <ul class="people" id="peopleList"></ul>
+    </div>
+  </aside>
+  <footer class="controls">
+    <div class="ctl-left"><span id="clock2" class="muted"></span></div>
+    <div class="ctl-center">
+      <button class="ctrl" id="micBtn" title="Mute / unmute (Ctrl+D)"></button>
+      <button class="ctrl" id="camBtn" title="Camera on / off (Ctrl+E)"></button>
+      <button class="ctrl" id="shareBtn" title="Share screen"></button>
+      <div class="react-wrap">
+        <button class="ctrl" id="reactBtn" title="Reactions"></button>
+        <div class="react-menu hidden" id="reactMenu"></div>
+      </div>
+      <button class="ctrl" id="handBtn" title="Raise hand"></button>
+      <button class="ctrl danger wide" id="leaveBtn" title="Leave call"></button>
+    </div>
+    <div class="ctl-right">
+      <button class="ctrl flat" id="peopleBtn" title="People"></button>
+      <button class="ctrl flat" id="chatBtn" title="Chat"><span class="badge hidden" id="chatBadge"></span></button>
+    </div>
+  </footer>
+</section>
+
+<!-- LEFT -->
+<section id="left" class="view hidden">
+  <main class="left-main">
+    <h1>You left the meeting</h1>
+    <p class="muted">Meeting lasted <span id="leftDuration"></span></p>
+    <div class="home-actions center">
+      <button class="btn ghost lg" id="rejoinBtn">Rejoin</button>
+      <button class="btn primary lg" id="homeBtn">Return to home</button>
+    </div>
+  </main>
+</section>
+
+<div class="toasts" id="toasts"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
